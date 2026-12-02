@@ -9,11 +9,17 @@ TypeScript, runnable with Node 22 and no dependencies.
   reachability pass over all placements consistent with the clues.
 - **Constraint propagation** — cells forced by every consistent placement
   are fixed; rows and columns are re-solved until nothing changes.
+- **Cavity belief propagation** — on the large puzzles, loopy belief
+  propagation over the row/column factor graph (exact weighted line DP,
+  cavity messages so no cell feeds back into itself) estimates how likely
+  each cell is to be filled; the most confident cells are fixed
+  (decimation) and propagation runs again.
 - **Probing** — each unknown cell is tried both ways; a contradiction rules
   a value out, and cells that agree in both trials are fixed.
 - **Backtracking search** — when propagation stalls, branch on the
   most-constrained line's placements (or its most-constrained cell),
-  with a deterministic work budget per puzzle.
+  trying the belief-favoured option first, with a deterministic work
+  budget per puzzle.
 
 ## Usage
 
